@@ -1,5 +1,5 @@
 from passlib.context import CryptContext
-from jose import jwt
+from jose import jwt, JWTError
 from datetime import datetime, timedelta
 import os
 
@@ -32,3 +32,11 @@ def create_refresh_token(data: dict):
     expiration = datetime.utcnow() + timedelta(minutes=REFRESH_EXPIRE_MINUTES)
     payload.update({"exp": expiration})
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+# Decode & validate Access JWT, return payload or None
+def decode_access_token(token: str):
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        return payload
+    except JWTError:
+        return None

@@ -13,3 +13,11 @@ class TokenResponse(BaseModel):
     refresh_token: str
     token_type: str = "bearer"
     user_id: str
+
+class UserItem(BaseModel):
+    id: str
+    email: str
+
+class UsersResponse(BaseModel):
+    users: list[UserItem]
+    requester_id: str
